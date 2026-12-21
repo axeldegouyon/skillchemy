@@ -28,18 +28,12 @@ Conception sets up two folders with different readers. `docs/` is for people: th
 docs/
   README.md            index: link and description of every file below
   references/          what the application is and how it is built
-    backlog.md         objective statement + user stories
-    architecture.md    class diagram, patterns, trust boundaries, decisions, feasibility
-    database.md        logical data model, sensitive data, retention
   guides/              how to use the application, one file per task or audience
+  diagrams/            plantuml diagrams
+  images/              generated images from plantuml diagrams
 .agent/
   AGENT.md             how to develop this project: stack, structure, conventions, commands, rules
 ```
-
-- **`docs/README.md`** is the entry point. It lists every file under `docs/`, grouped by folder, with a relative link and one line saying what it contains and who it is for. Adding, renaming or removing a file under `docs/` updates the index in the same change.
-- **`docs/references/`** holds the conception artifacts. Diagrams are embedded as fenced `plantuml` blocks in their Markdown file, next to the text that explains them, so a diagram and its rationale are versioned and reviewed together.
-- **`docs/guides/`** explains how to use the application (getting started, one guide per user-facing task or role), written for end users or operators, not developers. Conception writes no guide, since nothing is usable yet: the index shows the section as empty, and each user-facing story names the guide it will create or update.
-- **`.agent/AGENT.md`** tells the coding agent how to work on this project. It links to `docs/references/` for what to build rather than copying it, so each fact has one source of truth. Other agent working files, such as the development log `.agent/devlog.md`, live in `.agent/` too.
 
 In an existing project with another layout, propose the move to this layout and ask before moving files; keep links working.
 
@@ -48,18 +42,28 @@ Example `docs/README.md`, once the first release ships:
 ```markdown
 # Documentation
 
-## References
-| File | Content |
-|---|---|
-| [Backlog](references/backlog.md) | Objective statement and user stories with acceptance criteria, priority and first release |
-| [Architecture](references/architecture.md) | UML class diagram, architectural and design patterns, trust boundaries, design decisions, feasibility findings |
-| [Database](references/database.md) | Logical data model: entities, relationships, sensitive attributes, retention rules |
-
 ## Guides
-| File | Content |
-|---|---|
-| [Getting started](guides/getting-started.md) | Create an account and sign in for the first time (end users) |
-| [Account access](guides/account-access.md) | Change or reset a password, close an account (end users) |
+
+| Guide | Content |
+| --- | --- |
+| [Operations](guides/operations.md) | Deployment and operations: installation, environment configuration, secrets management and rotation, health checks, database configuration, and operational procedures |
+| [API](guides/api.md) | Developer reference: application interfaces, REST API conventions (errors, validation, limits, pagination, request IDs), authentication, integrations, tools, and actions |
+
+## References
+
+| Reference | Content |
+| --- | --- |
+| [Backlog](references/backlog.md) | Project objectives, problem statement, user roles, interaction model, success criteria, scope, constraints, data and regulatory considerations, architectural decisions, and user stories with acceptance criteria, security and privacy considerations, priorities, and dependencies |
+| [Architecture](references/architecture.md) | Architecture overview, system boundaries, security model, core components, interfaces, design principles, implementation patterns, technical decisions, dependency management, package structure, critical workflows, component traceability, and feasibility considerations |
+| [Database](references/database.md) | Data model, database schema, migration strategy, conventions and rationale, tables by module, personal data management, deletion policies, and design decisions |
+
+## Diagrams
+
+| Diagram | Image | Source |
+| --- | --- | --- |
+| Architecture | [images/architecture.png](images/architecture.png) | [diagrams/architecture.puml](diagrams/architecture.puml) |
+| Logical data model | [images/logical-data-model.png](images/logical-data-model.png) | [diagrams/logical-data-model.puml](diagrams/logical-data-model.puml) |
+| Class diagram | [images/class-diagram.png](images/class-diagram.png) | [diagrams/class-diagram.puml](diagrams/class-diagram.puml) |
 ```
 
 ## Choose the depth
