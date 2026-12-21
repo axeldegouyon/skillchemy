@@ -1,5 +1,3 @@
-<div align="center">
-
 # Skillchemy
 
 **A curated collection of Agent Skills for any AI coding agent.**
