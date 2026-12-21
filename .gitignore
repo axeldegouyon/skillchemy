@@ -1,0 +1,28 @@
+# AI agent settings
+.claude
+.agent
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Skill packaging and eval outputs
+*.skill
+*-workspace/
+dist/
+build/
+
+# Environment and secrets
+.env
+.env.*
+
+# OS and editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
