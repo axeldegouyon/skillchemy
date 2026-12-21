@@ -1,7 +1,5 @@
 # Contributing to Skillchemy
 
-Thanks for your interest in improving Skillchemy! Bug reports, fixes, docs and ideas are all welcome.
-
 ## Ways to contribute
 
 - **Report a bug**: open an [issue](https://github.com/axeldegouyon/skillchemy/issues) describing the prompt you used, what the skill did, and what you expected.

@@ -1,6 +1,6 @@
 ---
 name: "development-kit"
-description: "Turn a validated design into working code, one story at a time, with engineering standards for any change: foundation, SOLID, simplicity, security and privacy, error handling, docs, a .agent/devlog.md per project, a default CI pipeline with docs published, and a Definition of Done. Use whenever writing, changing, refactoring, fixing or reviewing code, setting up a project skeleton or pipeline, implementing a user story, or running a security pass, even if the user never mentions standards."
+description: "Engineering standards for turning designs into working code: security, error handling, docs, CI, Definition of Done. Use whenever writing, changing, fixing, refactoring or reviewing code."
 ---
 
 ## Development Kit
@@ -11,8 +11,7 @@ Development turns a validated design into code, and holds every change to the sa
 
 | Situation | What to do |
 |---|---|
-| New application or significant feature | The full workflow, steps 1 to 4, on top of a validated design. No design yet: run the conception first (`conception-kit` SKILL). |
-| Small change in an existing project (bug fix, minor improvement) | Check the change fits the existing objective, backlog and architecture, then go straight to the relevant step (usually step 2 for one story). If it does not fit, say so and update the design with the user first. |
+| Small change in an existing project (bug fix, minor improvement) | Check the change fits the existing objective, backlog or architecture, then go straight to the relevant step (usually step 2 for one story). If it does not fit, say so and update the design with the user first. |
 | User explicitly waives a step or the design ("skip the diagrams, just code it") | Follow the instruction, then state which step was skipped and what risk it leaves. |
 
 The code standards and the devlog apply in every case, including one-line fixes.

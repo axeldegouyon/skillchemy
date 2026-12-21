@@ -1,6 +1,6 @@
 ---
 name: "skill-updater"
-description: "Update an existing skill by merging new information or requested changes into its current structure, without duplicates or extras. Use whenever the user wants to add to, change, correct or fix a skill that already exists, or says \"add this to my skill\". Not for creating a new skill."
+description: "Update, correct or fix an existing skill by merging changes without duplicates. Use for \"add this to my skill\". Not for creating new skills."
 ---
 
 # Skill Updater

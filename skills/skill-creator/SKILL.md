@@ -1,10 +1,9 @@
 ---
 name: skill-creator
-description: Create new skills from scratch, from a first idea to a tested, packaged skill. Use whenever the user wants to create, build, write or draft a new skill, turn a workflow or this conversation into a skill, or test, benchmark or tune the triggering of a skill they are creating. Creation only - when the skill already exists and the user wants to add to it, change it or fix it, use skill-updater instead.
+description: "Create, test and tune new skills. Use when the user wants to build or draft a skill, or turn a workflow into one. For existing skills, use skill-updater."
 ---
-<!-- Modified from Anthropic's skill-creator, Apache License 2.0: https://www.apache.org/licenses/LICENSE-2.0 -->
 
-# Skill Creator 2
+# Skill Creator
 
 A skill for creating new skills and iterating on the draft until it's good.
 

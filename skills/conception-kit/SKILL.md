@@ -1,6 +1,6 @@
 ---
 name: "conception-kit"
-description: "Run the conception of a software application before any code is written: define the objective, build a backlog of technical user stories, design the architecture as a PlantUML UML class diagram with named patterns and trust boundaries, derive a logical data model (LDM), and check feasibility, all validated step by step with the user, with security and privacy designed in. Use whenever the user starts a new app or a significant feature, asks to plan, scope, spec or architect a project, wants user stories, a backlog, a class diagram, a data model or an architecture review, or says things like 'I want to build', 'how should I structure this?', or 'before we code'."
+description: "Plan software before coding: objective, user stories, UML class diagram, data model, feasibility, security. Use when starting, scoping or architecting an app or feature, or reviewing architecture."
 ---
 
 # Conception Kit
