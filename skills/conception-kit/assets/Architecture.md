@@ -22,9 +22,9 @@
 
 ![Architecture](../images/architecture.png)
 
-| Actor | Kind | Direction | How they communicate |
+| Actor | Kind | Direction | Communication |
 |---|---|---|---|
-| [Web app, module or service] | [Internal / Third party] | [Calls us / Called by us / Both] | [Protocol, format, authentication] |
+| [Web app, module or service] | [Internal / Third party] | [Calls us / Called by us / Both] | [How we communicate: protocol, format, authentication] |
 
 ### Security
 
@@ -34,23 +34,17 @@
 
 ### Modules
 
-**Internal modules**
+#### Class
 
-| Module | Role | Main classes | Stories |
+| Module | Role | Main classes |
 |---|---|---|---|
-| [Module] | [What it is responsible for] | `[Class]`, `[Class]` | US-01 |
+| [Module] | [What it is responsible for] | `[Class]`, `[Class]` |
 
-**Packages**
+### Packages
 
 | Package | Use |
 |---|---|
 | `[package]` | [What it does for us] |
-
-**External**
-
-| Application | Use |
-|---|---|
-| [Database, provider or service] | [What it does for us] |
 
 ### Patterns
 

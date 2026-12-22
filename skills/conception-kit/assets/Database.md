@@ -8,9 +8,9 @@
 
 ### [Module]
 
-| Entity | What it is | What it has |
-|---|---|---|
-| `[table]` | [What one row represents] | `[column]`, `[column]` ([allowed values, if a closed list]), `[other_table_id]` |
+| Entity | Content |
+|---|---|
+| `[table]` | [What it is] |
 
 ## Personal Data
 
@@ -27,14 +27,6 @@
 | Who | Can do | Cannot do |
 |---|---|---|
 | [Database role] | [Allowed operations] | [Refused operations] |
-
-### Secrets
-
-| Data | Protection | Where |
-|---|---|---|
-| [Keys, credentials] | [Encrypted, with which algorithm] | `*_encrypted` |
-| [Tokens, codes] | [Hashed] | `*_hash` |
-| [Passwords] | [Password hashing algorithm] | `password_hash` |
 
 ### Conventions
 

@@ -4,12 +4,6 @@
 
 [What it is, who it is for, and the problem it solves, in 2 or 3 sentences.]
 
-## Index
-
-| ID | Goal | Priority | Depends on |
-|---|---|---|---|
-| US-01 | [Result for the user, starting with a verb] | Must | – |
-
 ## User Stories
 
 ### US-01 – [Short description]
