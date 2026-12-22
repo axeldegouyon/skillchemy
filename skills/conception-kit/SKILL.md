@@ -13,7 +13,7 @@ Conception decides what an application is for, what it must do, and how it is st
 |---|---|---|
 | Objective statement | Problem, users, success criteria, scope, constraints, data sensitivity | Top of `docs/references/backlog.md` |
 | Backlog | Technical user stories with acceptance criteria, security notes, priority, dependencies | Shared document + `docs/references/backlog.md` |
-| Architecture | PlantUML UML class diagram with layers, patterns, trust boundaries, plus design decisions and feasibility findings | Shared document + `docs/references/architecture.md` |
+| Architecture | PlantUML UML class diagram with layers, patterns, trust boundaries, plus design decisions | Shared document + `docs/references/architecture.md` |
 | Logical data model | Persisted entities, attributes, identifiers, relationships with cardinalities, sensitive fields | Shared document + `docs/references/database.md` |
 | Documentation index | Relative link and one-line description of every file in `docs/` | `docs/README.md` |
 | Agent instructions | Stack, structure, conventions, commands and working rules for the coding agent | `.agent/AGENT.md` |
@@ -37,34 +37,7 @@ docs/
 
 In an existing project with another layout, propose the move to this layout and ask before moving files; keep links working.
 
-Example `docs/README.md`, once the first release ships:
-
-```markdown
-# Documentation
-
-## Guides
-
-| Guide | Content |
-| --- | --- |
-| [Operations](guides/operations.md) | Deployment and operations: installation, environment configuration, secrets management and rotation, health checks, database configuration, and operational procedures |
-| [API](guides/api.md) | Developer reference: application interfaces, REST API conventions (errors, validation, limits, pagination, request IDs), authentication, integrations, tools, and actions |
-
-## References
-
-| Reference | Content |
-| --- | --- |
-| [Backlog](references/backlog.md) | Project objectives, problem statement, user roles, interaction model, success criteria, scope, constraints, data and regulatory considerations, architectural decisions, and user stories with acceptance criteria, security and privacy considerations, priorities, and dependencies |
-| [Architecture](references/architecture.md) | Architecture overview, system boundaries, security model, core components, interfaces, design principles, implementation patterns, technical decisions, dependency management, package structure, critical workflows, component traceability, and feasibility considerations |
-| [Database](references/database.md) | Data model, database schema, migration strategy, conventions and rationale, tables by module, personal data management, deletion policies, and design decisions |
-
-## Diagrams
-
-| Diagram | Image | Source |
-| --- | --- | --- |
-| Architecture | [images/architecture.png](images/architecture.png) | [diagrams/architecture.puml](diagrams/architecture.puml) |
-| Logical data model | [images/logical-data-model.png](images/logical-data-model.png) | [diagrams/logical-data-model.puml](diagrams/logical-data-model.puml) |
-| Class diagram | [images/class-diagram.png](images/class-diagram.png) | [diagrams/class-diagram.puml](diagrams/class-diagram.puml) |
-```
+Example `docs/README.md`, once the first release ships: `assets/README.md`.
 
 ## Choose the depth
 
@@ -126,40 +99,13 @@ Ask for whatever is missing instead of filling gaps with assumptions. Write the 
 
 ### Step 2: Build the backlog
 
-Translate the objective into technical user stories covering every feature, including cross-cutting ones: authentication, persistence, logging, configuration, error handling. Use this template for each story:
+Translate the objective into technical user stories covering every feature, including cross-cutting ones: authentication, persistence, logging, configuration, error handling. Start the backlog from the template in `assets/Backlog.md` and follow its rules.
 
-```text
-US-<nn> <Title>
-As a <role or component>, I want <capability>, so that <value>.
-Acceptance criteria: testable, ideally Given / When / Then.
-Technical notes: components, data, external systems involved.
-Security/privacy: data handled, authorization rules, abuse cases.
-Priority: Must | Should | Could | Won't.   Depends on: US-xx.
-Guide: docs/guides/<file>.md to create or update (user-facing stories only).
-```
-
-Example:
-
-```text
-US-03 Reset a forgotten password
-As a registered user, I want to reset my password by email,
-so that I can regain access without contacting support.
-Acceptance criteria:
-  - Given a registered email, when a reset is requested, then a single-use
-    link valid for 30 minutes is sent.
-  - Given an unknown email, when a reset is requested, then the same
-    neutral message is shown (no account enumeration).
-Technical notes: AuthService, TokenRepository, EmailGateway.
-Security/privacy: token hashed at rest, rate-limited endpoint, old sessions revoked.
-Priority: Must. Depends on: US-01, US-02.
-Guide: docs/guides/account-access.md (update).
-```
-
-Order the backlog by dependencies, then priority, and mark the stories that make up the first release. The user may reorder, split, merge or drop stories before validating. Store the backlog in `docs/references/backlog.md`, after the objective statement.
+Order the backlog by dependencies, then priority, and mark the stories that make up the first release. The user may reorder, split, merge or drop stories before validating. Store the backlog in `docs/references/backlog.md`, with the objective statement at the top.
 
 ### Step 3: Design the architecture
 
-Model the architecture as a UML class diagram in PlantUML, so it is text: versionable and reviewable next to the code. Store it in `docs/references/architecture.md` as a fenced `plantuml` block and share it with the user. `architecture.md` holds, in order: the architectural pattern and why it was chosen, the class diagram, the design patterns with their reasons and rejected alternatives, the trust boundaries, any sequence diagrams, and the feasibility findings (Step 4). The diagram shows:
+Start `docs/references/architecture.md` from the template in `assets/Architecture.md` and follow its rules. Model the architecture as a UML class diagram in PlantUML, so it is text: versionable and reviewable next to the code. Its source is `docs/diagrams/class-diagram.puml`, rendered to `docs/images/class-diagram.png`, which `architecture.md` embeds; share both with the user. The interactions diagram (actors and trust boundaries) follows the same way as `architecture.puml`. The class diagram shows:
 
 - the classes and interfaces of every layer (presentation, application, domain, infrastructure), grouped in packages;
 - their attributes and main methods, with visibility;
@@ -175,7 +121,7 @@ Then work through it in this order:
 3. **Name every pattern on the diagram** (stereotype or note) with the reason it was chosen. A pattern without a reason is only indirection, so drop it.
 4. **Trace stories to classes.** Every story maps to the classes that implement it, and every class serves a story.
 5. **Add a sequence diagram** when a critical flow (authentication, sensitive data) is hard to follow from the class diagram alone.
-6. **Present and iterate.** Explain the main choices and their trade-offs briefly, and revise until the user validates. Record each validated choice in the decisions section of `architecture.md`.
+6. **Present and iterate.** Explain the main choices and their trade-offs briefly, and revise until the user validates. Record each validated pattern and its reason in the Patterns table of `architecture.md`.
 
 Example:
 
@@ -240,7 +186,7 @@ endlegend
 
 #### Derive the logical data model
 
-Once the domain classes are stable, derive the logical data model (LDM) for everything the application persists. The class diagram says how the code is organized; the LDM says how the data is stored and related, independent of any database engine. Store it in `docs/references/database.md` as a fenced `plantuml` block (PlantUML entity notation), followed by a table of personal and sensitive attributes with their protection and retention, and share it with the user. Keep it logical: no engine-specific types, indexes or storage parameters; those belong to the physical schema, decided at implementation time.
+Once the domain classes are stable, derive the logical data model (LDM) for everything the application persists. The class diagram says how the code is organized; the LDM says how the data is stored and related, independent of any database engine. Start `docs/references/database.md` from the template in `assets/Database.md` and follow its rules. The LDM source is `docs/diagrams/logical-data-model.puml` (PlantUML entity notation), rendered to `docs/images/logical-data-model.png`, which `database.md` embeds; share both with the user. Keep the diagram logical: no engine-specific types, indexes or storage parameters; those belong to the physical schema, decided at implementation time.
 
 The LDM shows:
 
@@ -291,7 +237,7 @@ Present the LDM together with the class diagram; the user validates both before 
 
 ### Step 4: Research feasibility
 
-Verify what the design depends on: whether the solution is possible, recommended approaches, framework limitations, platform restrictions, security advisories and current best practices. If research invalidates part of the conception (a database limitation, an expected data volume that breaks the model), revise the objective, backlog, architecture or data model with the user before coding. Record the findings, with their sources, in the feasibility section of `docs/references/architecture.md`.
+Verify what the design depends on: whether the solution is possible, recommended approaches, framework limitations, platform restrictions, security advisories and current best practices. If research invalidates part of the conception (a database limitation, an expected data volume that breaks the model), revise the objective, backlog, architecture or data model with the user before coding. Discuss the findings, with their sources, directly with the user; they are not recorded in `architecture.md`.
 
 ### After conception
 
@@ -407,8 +353,7 @@ Run this checklist before declaring the conception complete. Any unchecked item 
 **Feasibility and documents**
 
 - Feasibility research done and its findings reflected in the conception.
-- Backlog, architecture and data model shared with the user, up to date, and stored in `docs/references/` as `backlog.md`, `architecture.md` and `database.md`, with diagrams embedded as `plantuml` blocks.
+- Backlog, architecture and data model shared with the user, up to date, and stored in `docs/references/` as `backlog.md`, `architecture.md` and `database.md`, with diagram sources in `docs/diagrams/` and rendered images in `docs/images/`.
 - `docs/README.md` links and describes every file in `docs/`, with a guides section even when no guide exists yet.
-- Every user-facing story names the guide in `docs/guides/` it will create or update.
 - `.agent/AGENT.md` written and linking to `docs/references/`; no agent instructions anywhere in `docs/`.
 - All artifacts in English and in team voice.

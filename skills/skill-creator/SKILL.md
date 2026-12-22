@@ -201,13 +201,7 @@ Execute this task:
 
 Write an `eval_metadata.json` for each test case (assertions can be empty for now), directly in the test case's directory, beside `with_skill/`. The viewer and the benchmark never look inside the skill's `evals/` folder: this file is where they get the prompt from, and without it the viewer shows "(No prompt found)". Write it afresh for every test case in every iteration — don't assume it carries over from previous iterations.
 
-```json
-{
-  "eval_name": "flags-negative-quantity",
-  "prompt": "The user's task prompt",
-  "assertions": []
-}
-```
+Start from the template in `assets/eval_metadata.json`.
 
 `eval_name` is the case name, `prompt` is the content of its `prompt.md`, and `assertions` lists its assertions.
 
@@ -225,15 +219,7 @@ Also explain to the user what they'll see in the viewer — both the qualitative
 
 ### Step 3: As runs complete, capture timing data
 
-If your environment reports token counts or durations when a subagent finishes, save them immediately to `timing.json` in the run directory:
-
-```json
-{
-  "total_tokens": 84852,
-  "duration_ms": 23332,
-  "total_duration_seconds": 23.3
-}
-```
+If your environment reports token counts or durations when a subagent finishes, save them immediately to `timing.json` in the run directory, following `assets/timing.json`.
 
 This may be the only opportunity to capture this data, so process each result as it arrives rather than batching them. If nothing is reported, skip the file.
 
@@ -347,14 +333,7 @@ The description field in SKILL.md frontmatter is the primary mechanism that dete
 
 ### Step 1: Generate trigger eval queries
 
-Create 20 eval queries — a mix of should-trigger and should-not-trigger. Save as JSON:
-
-```json
-[
-  {"query": "the user prompt", "should_trigger": true},
-  {"query": "another prompt", "should_trigger": false}
-]
-```
+Create 20 eval queries — a mix of should-trigger and should-not-trigger. Save as JSON, following `assets/eval_set.json`.
 
 The queries must be realistic and something a user would actually type. Not abstract requests, but requests that are concrete and specific and have a good amount of detail. For instance, file paths, personal context about the user's job or situation, column names and values, company names, URLs. A little bit of backstory. Some might be in lowercase or contain abbreviations or typos or casual speech. Use a mix of different lengths, and focus on edge cases rather than making them clear-cut (the user will get a chance to sign off on them).
 

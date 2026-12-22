@@ -272,23 +272,7 @@ Every project keeps a devlog at `.agent/devlog.md`: the running record of what w
 
 The devlog records; it does not decide. Requirements stay in the backlog, design in the class diagram, user-facing behaviour in the docs. A decision that changes the design is written into the design documents too; the devlog points to it.
 
-Entry template:
-
-```markdown
-## YYYY-MM-DD — US-04: password reset
-
-**Done**
-- Reset token service (15-minute expiry, single use); email sending behind the `Mailer` interface.
-
-**Decisions**
-- Tokens stored hashed; the raw token exists only in the email. Agreed with the user.
-
-**Verified**
-- Tests pass (42/42), lint clean, dependency audit clean, Docker image builds.
-
-**Open / next**
-- Rate limiting on the reset endpoint: proposed as US-11, awaiting validation.
-```
+Entry template: `assets/Devlog.md`.
 
 ### CI
 

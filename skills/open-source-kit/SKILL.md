@@ -40,105 +40,19 @@ Read before writing. Gather:
    Replace `year` / `fullname` (MIT, BSD) or the equivalent markers. Apache-2.0 and GPL texts are used as-is (no holder in the body). If the API is unreachable and the license is MIT, the text below is canonical; for anything else, stop and tell the user you couldn't fetch it rather than guessing.
 4. If a manifest's `license` field is missing or disagrees with the file, mention it in the report; don't silently edit manifests.
 
-Canonical MIT text (fallback only):
-
-```
-MIT License
-
-Copyright (c) [`year`] [`name`]
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
+Canonical MIT text (fallback only): `assets/LICENSE`.
 
 ## Step 3: CONTRIBUTING.md (only if missing)
 
 Short, practical, and specific to this project. A contributor should be able to go from clone to green tests by copy-pasting. Use the real commands found in Step 1; omit a section rather than fill it with generic advice.
 
-````markdown
-# Contributing to <Project>
-
-Thanks for your interest in improving <Project>! Bug reports, fixes, docs and ideas are all welcome.
-
-## Ways to contribute
-
-- **Report a bug**: open an [issue](https://github.com/OWNER/REPO/issues) with steps to reproduce, expected vs. actual behaviour, and your environment.
-- **Suggest a feature**: open an issue describing the problem it solves before writing code, so we can agree on the approach.
-- **Fix something**: issues labelled `good first issue` are a good place to start.
-
-> Found a security issue? Please don't open a public issue. See [SECURITY.md](SECURITY.md).
-
-## Development setup
-
-<prerequisites, e.g. Node 20+, Python 3.11+>
-
-```bash
-git clone https://github.com/OWNER/REPO.git
-cd REPO
-<install command>
-<test command>
-```
-
-## Making changes
-
-1. Fork the repo and create a branch: `git checkout -b fix/short-description`.
-2. Make your change, with tests for new behaviour.
-3. Run `<test command>` and `<lint/format command>` before pushing.
-4. Write clear commit messages (<Conventional Commits, if the history uses them>).
-5. Open a pull request describing **what** changed and **why**, and link the related issue.
-
-## Code style
-
-<the formatter/linter actually configured: Prettier, ESLint, Ruff, Black, rustfmt, gofmt... and how to run it>
-
-## License
-
-By contributing, you agree that your contributions will be licensed under the [<License>](LICENSE) license.
-````
+Start from the template in `assets/CONTRIBUTING.md`.
 
 Check the commit history (`git log --oneline -20`) before recommending a commit convention: match what the project does.
 
 ## Step 4: SECURITY.md (only if missing)
 
-````markdown
-# Security Policy
-
-## Supported versions
-
-| Version | Supported          |
-| ------- | ------------------ |
-| <current major/minor>.x | :white_check_mark: |
-| < <current>   | :x:                |
-
-## Reporting a vulnerability
-
-**Please do not report security vulnerabilities through public GitHub issues.**
-
-Report them privately through [GitHub Security Advisories](https://github.com/OWNER/REPO/security/advisories/new)<, or by email to <security contact> if one exists>.
-
-Please include:
-
-- a description of the issue and its impact,
-- steps to reproduce or a proof of concept,
-- affected versions and configuration.
-
-We aim to acknowledge reports within <3 business days> and to keep you informed until a fix is released. Once resolved, we'll credit you in the release notes unless you prefer to stay anonymous.
-````
+Start from the template in `assets/SECURITY.md`.
 
 Notes:
 - Only include an email address you found in the project (manifest, existing docs). Never invent `security@domain`.
@@ -156,69 +70,7 @@ Refresh it, don't erase it. Read it fully first. Keep every piece of real inform
 
 Keep it scannable: someone should understand what the project is and how to try it within 30 seconds. Follow this template's section order, headings and formatting exactly. Replace every `<...>` with facts from the project, and leave the HTML comments out of the final file.
 
-````markdown
-<div align="center">
-
-<img src="path/to/logo.svg" alt="<Project> logo" width="120">   <!-- only if a logo exists in the repo -->
-
-# <Project>
-
-**<Tagline: one line, what it is and its payoff, no buzzwords.>**
-
-<Description, first line: what the user gets,><br>
-<second line: how it works or what else it covers.>
-
-<CI badge>
-<version badge>
-<license badge>
-
-[Quick start](#quick-start) · [Documentation](#documentation) · [Contributing](CONTRIBUTING.md)
-
-</div>
-
-> [!IMPORTANT]   <!-- only if the project is not production-ready -->
-> <Project> is in early development and not ready for production. <What works today or what is still being built, with a link to the roadmap or backlog if the repo has one.>
-
-## Why <Project>
-
-<Paragraph 1, 1–2 sentences: who has the problem, what they need, and why existing options fall short.>
-
-<Paragraph 2, 1–2 sentences: what this project does differently, its license, and how it runs or installs. Concrete over grand.>
-
-## Features
-
-- <emoji> **<Feature>**: <one line of benefit, with the concrete detail that makes it credible>.
-- <emoji> **<Feature>**: <...>.
-- ... (4–8 items, each backed by real code)
-
-## Quick start
-
-You need <prerequisites in one sentence: runtime or tools with versions, minimum hardware if it matters>.
-
-```sh
-<clone or install>
-<configure, with a short trailing comment if the user must edit something>
-<start or run>
-```
-
-<What the user sees now: the local URL, the output or the first result.> The [<guide name>](docs/<guide>.md) covers <the next things they will need, such as configuration or deployment>.
-
-## Documentation
-
-For more information about the project, refer to the [README.md](docs/README.md).
-
-## Contribution
-
-Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on how to get involved.
-
-## Security
-
-If you discover a security vulnerability, please report it privately by following the instructions in [SECURITY.md](SECURITY.md).
-
-## License
-
-<Project> is distributed under the [<License name, e.g. MIT License>](LICENSE).
-````
+The template is in `assets/README.md`.
 
 ### Writing guidance
 
