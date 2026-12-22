@@ -37,34 +37,7 @@ docs/
 
 In an existing project with another layout, propose the move to this layout and ask before moving files; keep links working.
 
-Example `docs/README.md`, once the first release ships:
-
-```markdown
-# Documentation
-
-## Guides
-
-| Guide | Content |
-| --- | --- |
-| [Operations](guides/operations.md) | Deployment and operations: installation, environment configuration, secrets management and rotation, health checks, database configuration, and operational procedures |
-| [API](guides/api.md) | Developer reference: application interfaces, REST API conventions (errors, validation, limits, pagination, request IDs), authentication, integrations, tools, and actions |
-
-## References
-
-| Reference | Content |
-| --- | --- |
-| [Backlog](references/backlog.md) | Project objectives, problem statement, user roles, interaction model, success criteria, scope, constraints, data and regulatory considerations, architectural decisions, and user stories with acceptance criteria, security and privacy considerations, priorities, and dependencies |
-| [Architecture](references/architecture.md) | Architecture overview, system boundaries, security model, core components, interfaces, design principles, implementation patterns, technical decisions, dependency management, package structure, critical workflows, component traceability, and feasibility considerations |
-| [Database](references/database.md) | Data model, database schema, migration strategy, conventions and rationale, tables by module, personal data management, deletion policies, and design decisions |
-
-## Diagrams
-
-| Diagram | Image | Source |
-| --- | --- | --- |
-| Architecture | [images/architecture.png](images/architecture.png) | [diagrams/architecture.puml](diagrams/architecture.puml) |
-| Logical data model | [images/logical-data-model.png](images/logical-data-model.png) | [diagrams/logical-data-model.puml](diagrams/logical-data-model.puml) |
-| Class diagram | [images/class-diagram.png](images/class-diagram.png) | [diagrams/class-diagram.puml](diagrams/class-diagram.puml) |
-```
+Example `docs/README.md`, once the first release ships: `assets/README.md`.
 
 ## Choose the depth
 
@@ -126,17 +99,7 @@ Ask for whatever is missing instead of filling gaps with assumptions. Write the 
 
 ### Step 2: Build the backlog
 
-Translate the objective into technical user stories covering every feature, including cross-cutting ones: authentication, persistence, logging, configuration, error handling. Use this template for each story:
-
-```text
-US-<nn> <Title>
-As a <role or component>, I want <capability>, so that <value>.
-Acceptance criteria: testable, ideally Given / When / Then.
-Technical notes: components, data, external systems involved.
-Security/privacy: data handled, authorization rules, abuse cases.
-Priority: Must | Should | Could | Won't.   Depends on: US-xx.
-Guide: docs/guides/<file>.md to create or update (user-facing stories only).
-```
+Translate the objective into technical user stories covering every feature, including cross-cutting ones: authentication, persistence, logging, configuration, error handling. Use the template in `assets/user-story.md` for each story.
 
 Example:
 

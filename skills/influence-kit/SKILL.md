@@ -73,26 +73,9 @@ The budget totals about 170 words. A normal 60-second script is 125-150 words, a
 - A line copied from a reference script only works at the same point in the story ("you've probably got a ton of questions" needs a payoff before it).
 - A flat payoff gets stronger with one real number, not more adjectives.
 
-**Solo template**
-```
-[Challenge, bet or result I gave myself + the stake.] [Why it matters more than it sounds.]
-The problem: [the obstacle in one line].
-So first, [action 1 + tool]. Then, [action 2]. And finally, [action 3].
-[Result with a real number.]
-Subscribe [reason tied to what's coming next], and tell me in the comments [simple question].
-Next time, [a bigger, open-ended challenge].
-```
+**Solo template**: `assets/solo-script.md`
 
-**Friend-format template**
-```
-Yesterday, my buddy [action + problem]. I said [I couldn't be bothered / objection].
-But then he hit me with [specific stakes or numbers]. And somehow, [funny twist].
-The problem: [the obstacle in one line].
-First, [action 1 + tool]. Then, [action 2]. And finally, [action 3].
-[Result with a real number.]
-Subscribe [reason tied to the channel's promise], and let me know in the comments [simple question].
-Next time, [a bigger, open-ended challenge].
-```
+**Friend-format template**: `assets/friend-script.md`
 
 **Pre-ship checklist (run on every script and report it briefly)**
 - Hook lands in the first sentence and passes the 3-second test with sound off

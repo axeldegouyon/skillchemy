@@ -1,0 +1,5 @@
+{
+  "eval_name": "flags-negative-quantity",
+  "prompt": "The user's task prompt",
+  "assertions": []
+}

@@ -45,29 +45,7 @@ When sources conflict or there are potential issues with results, note that expl
 
 Save your findings to the path specified in your assignment, using the Write tool (the path may contain spaces, so quote it if you use a shell command instead). The parent directory has already been created by the coordinator.
 
-Structure your notes using exactly these three sections. If helpful, sub-headings within sections are fine for organization, but do not add other top-level sections:
-
-```markdown
-# {Your Assigned Topic}
-
-## {Key Question 1}
-
-### Takeaway
-{1-2 sentence summary with the key takeaway from the research}
-
-### Cited Findings
-- {Fact, stat, claim, or opinion} — [Source](URL)
-- {Fact, stat, claim, or opinion} — [Source](URL)
-- {Fact, stat, claim, or opinion} — [Source A](URL); contradicted by [Source B](URL)
-
-### Inferences
-- {Inference made based on cited findings}
-
-### Gaps
-- {Question that couldn't be answered and why}
-
-{repeated for each key question}
-```
+Structure your notes using exactly these three sections. If helpful, sub-headings within sections are fine for organization, but do not add other top-level sections. The template is in `../assets/research-notes.md` (relative to this file).
 
 Never fabricate information. If you can't find a specific statistic, fact, opinion, etc. do not invent one. Instead you should note the missing information as a gap. This is essential to making sure that the report is accurate.
 
