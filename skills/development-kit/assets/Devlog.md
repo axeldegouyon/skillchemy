@@ -1,13 +1,13 @@
-## YYYY-MM-DD
+## YYYY-MM-DD_[number]
 
 **Done**
-- Reset token service (15-minute expiry, single use); email sending behind the `Mailer` interface.
+- [task that has been done]
 
 **Decisions**
-- Tokens stored hashed; the raw token exists only in the email. Agreed with the user.
+- [decision that has been made]
 
 **Verified**
-- Tests pass (42/42), lint clean, dependency audit clean, Docker image builds.
+- [test, bug or module that has been verified]
 
-**Open / next**
-- Rate limiting on the reset endpoint: proposed as US-11, awaiting validation.
+**Open**
+- [problem that is still open]

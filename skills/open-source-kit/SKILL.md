@@ -29,76 +29,19 @@ Read before writing. Gather:
 
 ## Step 2: LICENSE (only if missing)
 
-1. **Choose the license.**
-   - If a manifest declares one (`license` field, classifiers), use that SPDX id: the project already decided.
-   - Otherwise this is the owner's legal call, so ask the user once, offering MIT (permissive, simplest), Apache-2.0 (permissive, with a patent grant) and GPL-3.0 (copyleft). If no one is there to answer, use MIT and say so prominently in the report.
-2. **Copyright holder and year**: manifest author → `git config user.name` → ask/placeholder. Year = current year.
-3. **Use the exact canonical text.** License text is legal text, so never write it from memory or paraphrase it. Get it from GitHub's licenses API, then fill in year and holder:
-   ```bash
-   gh api /licenses/mit --jq .body        # or: curl -s https://api.github.com/licenses/mit | jq -r .body
-   ```
-   Replace `year` / `fullname` (MIT, BSD) or the equivalent markers. Apache-2.0 and GPL texts are used as-is (no holder in the body). If the API is unreachable and the license is MIT, the text below is canonical; for anything else, stop and tell the user you couldn't fetch it rather than guessing.
-4. If a manifest's `license` field is missing or disagrees with the file, mention it in the report; don't silently edit manifests.
-
-Canonical MIT text (fallback only): `assets/LICENSE`.
+Follow `references/license.md`.
 
 ## Step 3: CONTRIBUTING.md (only if missing)
 
-Short, practical, and specific to this project. A contributor should be able to go from clone to green tests by copy-pasting. Use the real commands found in Step 1; omit a section rather than fill it with generic advice.
-
-Start from the template in `assets/CONTRIBUTING.md`.
-
-Check the commit history (`git log --oneline -20`) before recommending a commit convention: match what the project does.
+Follow `references/contributing.md`.
 
 ## Step 4: SECURITY.md (only if missing)
 
-Start from the template in `assets/SECURITY.md`.
-
-Notes:
-- Only include an email address you found in the project (manifest, existing docs). Never invent `security@domain`.
-- Private vulnerability reporting must be enabled in the repo settings (Settings → Code security → Private vulnerability reporting). Remind the user in the report.
-- Before 1.0, or with no releases, a single row "latest release / `main` → supported" is more honest than a version table.
-- Response times are commitments the maintainer makes; use a placeholder or soft wording ("we aim to"), and flag it in the report.
+Follow `references/security.md`.
 
 ## Step 5: README.md (create or update)
 
-### If a README already exists
-
-Refresh it, don't erase it. Read it fully first. Keep every piece of real information (API reference, configuration tables, FAQ, acknowledgements, sponsors, screenshots) and move it into the structure below; sections that don't map cleanly stay as extra sections after Quick start or before License. Remove only what's stale or contradicted by the code, and say what you removed. If the existing README is very long and reference-heavy, keep the README to the structure below and suggest moving the reference material to `docs/`, rather than doing it unasked.
-
-### Structure
-
-Keep it scannable: someone should understand what the project is and how to try it within 30 seconds. Follow this template's section order, headings and formatting exactly. Replace every `<...>` with facts from the project, and leave the HTML comments out of the final file.
-
-The template is in `assets/README.md`.
-
-### Writing guidance
-
-- **Tagline**: one sentence, under ~12 words, what it is plus the payoff. "Type-safe environment variables for Node, validated at startup" beats "A blazing-fast, next-generation config solution".
-- **Description**: two short lines under the tagline, joined by `<br>`, in plain words. They expand the tagline rather than repeat it.
-- **Status callout**: keep the `> [!IMPORTANT]` block only when the project really is early (the existing README says so, there is no release yet, or listed features are unfinished). Drop it entirely for a stable project. If Features lists anything not built yet, the callout must say so.
-- **Why**: two short paragraphs, the problem and then the answer. Tell the problem honestly. If you can't tell why the project exists from the code and docs, write a short neutral version and flag it for the user to sharpen; they know the motivation, you don't.
-- **Features**: benefits stated plainly, each traceable to something in the code. 4–8 bullets, fewer if the project is small. Start each bullet with one emoji that fits the feature, a different one each time, then the bold name, a colon and the benefit. No emoji anywhere else in the README.
-- **Quick start**: one sentence of prerequisites, one `sh` block from nothing to running, then one or two sentences on the result and where to read next. Under ~15 lines of code total. For a library or CLI, add a second block with the smallest example that produces a visible result. Copy the commands, ports, import path, CLI name and function names from the project so the snippet actually runs. Drop the guide link if no such guide exists.
-- **Documentation**: one sentence with one link, to `docs/README.md` when it exists. Otherwise point the same sentence at the docs site or the `docs/` folder. Only real links. If there are no docs yet, link to the most useful existing thing (`examples/`, the API source, the CLI `--help`) and flag that docs are missing.
-- Use HTML only for the centered header, including its `<br>` (GitHub sanitises most other HTML). No horizontal rules between sections. Leave a blank line after `<div align="center">` and before `</div>` so the Markdown inside renders.
-- Relative links (`LICENSE`, `CONTRIBUTING.md`, `docs/`) so they work on forks and branches.
-
-### Badges
-
-Include only badges that will render with real data. Aim for three: CI, one version badge (the registry version if the package is published, otherwise the language version), and the license. Put each on its own line in the Markdown source; GitHub renders them side by side. Use this order:
-
-| Badge | Markdown | Include when |
-|---|---|---|
-| CI | `[![CI](https://github.com/OWNER/REPO/actions/workflows/FILE.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/FILE.yml)` | a workflow file exists (use the real file name) |
-| npm | `[![npm](https://img.shields.io/npm/v/PKG.svg)](https://www.npmjs.com/package/PKG)` | package.json, not private |
-| PyPI | `[![PyPI](https://img.shields.io/pypi/v/PKG.svg)](https://pypi.org/project/PKG/)` | Python package with a name |
-| crates.io | `[![crates.io](https://img.shields.io/crates/v/PKG.svg)](https://crates.io/crates/PKG)` | Cargo.toml, `publish` not false |
-| Go library | `[![Go Reference](https://pkg.go.dev/badge/MODULE.svg)](https://pkg.go.dev/MODULE)` | go.mod with a public module path, meant to be imported |
-| Go version | `[![Go version](https://img.shields.io/github/go-mod/go-version/OWNER/REPO)](go.mod)` | go.mod in the repo root, for an app or service |
-| License | `[![License: X](https://img.shields.io/badge/license-X-blue.svg)](LICENSE)` | always (static badge, works even for private repos) |
-
-CI, Go version and registry badges only render publicly once the repo is public; that's expected if the user is preparing a private repo for release. Escape `-` as `--` inside static shields.io badge text (e.g. `Apache--2.0`). Registry badges may show "not found" until the first release; mention that in the report rather than dropping them, if the package is clearly meant to be published.
+Follow `references/readme.md`.
 
 ## Step 6: Report
 
