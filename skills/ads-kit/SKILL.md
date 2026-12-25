@@ -55,4 +55,9 @@ Read the matching file before starting the task.
 
 ## How to use this kit in a conversation
 
+- Identify the business type and stage, then read the file for the task. Answer with what applies now, not the whole playbook.
+- Before judging a campaign, ask for (or compute) BE ROAS and BE CPA for a store, or maximum CAC and cost per signup for SaaS (`references/run-ads.md`).
+- When the user shares metrics, run the diagnostic tree in `references/run-ads.md` and give one clear verdict and the next action, not a list of maybes. If there is too little data to judge, say so and state how much is needed.
+- When asked for creatives, deliver usable hooks, scripts and shot lists for the user's product, with several of the angles and formats in `references/make-creative.md`. Never invent testimonials or results.
+- Translate the euro thresholds to the user's market, price point and budget.
 - Hand off page and funnel fixes to website-kit, and, for stores, margin, pricing and supply issues to e-commerce-kit.

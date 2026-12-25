@@ -49,9 +49,3 @@ When writing hooks or scripts for the user, write the actual lines and shot list
 - A winning **message** can run for a very long time. New cold audiences keep discovering it long after the team is bored of it. Do not refresh for the sake of it.
 - Replace a **creative execution** when data shows fatigue: **frequency > 2.0 with CTR down 20%**. Keep the message, change the opening, setting or format.
 - Never re-boost tired creatives to rescue a high CPM.
-
----
-
-## How to use this in a conversation
-
-- When asked for creatives, deliver usable hooks, scripts and shot lists for the user's product, with several of the angles and formats above.
