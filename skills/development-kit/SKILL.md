@@ -43,7 +43,7 @@ The application is built with the user, not for them in isolation.
 - **Stop instead of improvising.** A story that turns out ambiguous, bigger than expected, or in conflict with the architecture goes back to the user.
 - **Ask for help when blocked.** When something blocks progress (a missing tool, access or credential, a failing dependency, an error that resists fixing), stop and ask the user for help instead of working around it.
 - **Never commit or push.** Leave version control to the user: no `git commit`, no `git push`.
-- **Keep the design documents true.** The backlog and class diagram live where the user can read, edit and comment on them (a shared document, and the project's `docs/` folder under version control). Re-read them before each step, since the user may have changed them. When the code must diverge from them, agree it with the user and update them in the same change.
+- **Keep the design documents true.** The backlog and class diagram live where the user can read, edit and comment on them (a shared document, and the project's docs folder under version control). Re-read them before each step, since the user may have changed them. When the code must diverge from them, agree it with the user and update them in the same change.
 - **Log the work.** Keep `.agent/devlog.md` current, so the next session starts from recorded facts, not memory.
 - **Write as a team member.** Code, docs, comments and commit messages describe the software, not the conversation: no "I implemented…", "Here is your function…", "I changed…".
 
@@ -196,6 +196,7 @@ Fix any "no" before delivering, or state the trade-off when the simpler design i
 ### Simplicity and scope
 
 - **Build the simplest correct solution.** The abstraction test marks the limit; anything beyond it is unneeded complexity. Simple and evolvable are not opposites: clear boundaries make the simple solution easy to extend.
+- **Keep the project clean.** Remove old and unused files and code that a change makes obsolete. Do not bend a new architecture around an old one if that leaves it under-optimized or complicated: migrate the old code instead, agreeing it with the user when it goes beyond the story.
 - **Build only the validated backlog.** A new need is proposed to the user as a new story, never built silently. The only exceptions are what is required to prevent a critical failure, meet a mandatory technical or security requirement, or keep the project intact, and those are reported to the user.
 
 ### Security principles
