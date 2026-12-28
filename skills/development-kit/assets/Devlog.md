@@ -1,6 +1,6 @@
 # Devlog
 
-Newest entry at the top. One row per unit of work (step, story, fix or session).
+Newest entry at the top. One row per session of work.
 
 | Date | Done | Decisions | Verified | Open |
 |---|---|---|---|---|
