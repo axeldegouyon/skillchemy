@@ -1,7 +1,17 @@
 # Devlog
 
-Newest entry at the top. One row per session of work.
+Newest entry at the top.
 
-| Date | Done | Decisions | Verified | Open |
-|---|---|---|---|---|
-| YYYY-MM-DD_[day_session_number] | [tasks done] | [decisions made] | [verified tests, bugs or modules] | [open problems] |
+## YYYY-MM-DD_[number]
+
+**Done**
+- [tasks done]
+
+**Decisions**
+- [decisions made]
+
+**Verified**
+- [verified tests, bugs or modules]
+
+**Open**
+- [open problems]
