@@ -1,13 +1,7 @@
-## YYYY-MM-DD_[number]
+# Devlog
 
-**Done**
-- [task that has been done]
+Newest entry at the top. One row per unit of work (step, story, fix or session).
 
-**Decisions**
-- [decision that has been made]
-
-**Verified**
-- [test, bug or module that has been verified]
-
-**Open**
-- [problem that is still open]
+| Date | Done | Decisions | Verified | Open |
+|---|---|---|---|---|
+| YYYY-MM-DD_[day_session_number] | [tasks done] | [decisions made] | [verified tests, bugs or modules] | [open problems] |
