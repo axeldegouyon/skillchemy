@@ -16,23 +16,17 @@ Conception decides what an application is for, what it must do, and how it is st
 | Architecture | PlantUML UML class diagram with layers, patterns, trust boundaries, plus design decisions | Shared document + `docs/references/architecture.md` |
 | Logical data model | Persisted entities, attributes, identifiers, relationships with cardinalities, sensitive fields | Shared document + `docs/references/database.md` |
 | Documentation index | Relative link and one-line description of every file in `docs/` | `docs/README.md` |
-| Agent instructions | Stack, structure, conventions, commands and working rules for the coding agent | `.agent/AGENT.md` |
 
 Feasibility research checks the objective, backlog, architecture and data model before coding starts.
 
 ## Project files
 
-Conception sets up two folders with different readers. `docs/` is for people: the team, reviewers, operators, end users. `.agent/` is for the coding agent. Keep them apart: development instructions for the agent never go in `docs/`, and project reference or user documentation never lives only in `.agent/`.
-
 ```text
 docs/
   README.md            index: link and description of every file below
   references/          what the application is and how it is built
-  guides/              how to use the application, one file per task or audience
   diagrams/            plantuml diagrams
   images/              generated images from plantuml diagrams
-.agent/
-  AGENT.md             how to develop this project: stack, structure, conventions, commands, rules
 ```
 
 In an existing project with another layout, propose the move to this layout and ask before moving files; keep links working.
@@ -241,12 +235,9 @@ Verify what the design depends on: whether the solution is possible, recommended
 
 ### After conception
 
-Close conception with two files:
+Create **`docs/README.md`**, the index of every file under `docs/`.
 
-- **`docs/README.md`**: the index of every file under `docs/`, with the guides section present even when empty.
-- **`.agent/AGENT.md`**: the stack, the project structure taken from the architecture, naming and coding conventions, build, test and run commands once known, the priority order and scope rule from the Operating Principles, and links to the three files in `docs/references/`. No copy of the backlog or diagrams, only links.
-
-The files in `docs/references/` remain the shared reference during development. When the code has to diverge from them, discuss it with the user and update the documents in the same change; a schema migration that changes an entity, attribute or relationship updates `database.md` with it. A shipped user-facing story creates or updates its guide in `docs/guides/` and its line in `docs/README.md`. A new or changed development rule updates `.agent/AGENT.md`, never `docs/`.
+The files in `docs/references/` remain the shared reference during development. When the code has to diverge from them, discuss it with the user and update the documents in the same change; a schema migration that changes an entity, attribute or relationship updates `database.md` with it.
 
 ## Design Rules
 
@@ -319,7 +310,7 @@ When the data's sensitivity or the applicable regulation is unclear, ask the use
 
 ### Language and voice
 
-Every design artifact is in English: objective, backlog, stories, diagrams, data model, documentation index, guides, agent instructions, and class, method, package, entity, attribute and file names, even when the user writes in another language.
+Every design artifact is in English: objective, backlog, stories, diagrams, data model, documentation index, and class, method, package, entity, attribute and file names, even when the user writes in another language.
 
 ## Definition of Done
 
@@ -354,6 +345,5 @@ Run this checklist before declaring the conception complete. Any unchecked item 
 
 - Feasibility research done and its findings reflected in the conception.
 - Backlog, architecture and data model shared with the user, up to date, and stored in `docs/references/` as `backlog.md`, `architecture.md` and `database.md`, with diagram sources in `docs/diagrams/` and rendered images in `docs/images/`.
-- `docs/README.md` links and describes every file in `docs/`, with a guides section even when no guide exists yet.
-- `.agent/AGENT.md` written and linking to `docs/references/`; no agent instructions anywhere in `docs/`.
+- `docs/README.md` links and describes every file in `docs/`.
 - All artifacts in English and in team voice.

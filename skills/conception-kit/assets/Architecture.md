@@ -46,12 +46,6 @@
 |---|---|
 | `[package]` | [What it does for us] |
 
-### Patterns
-
-| Pattern | Where | Why |
-|---|---|---|
-| [Pattern] | `[Class or folder]` | [Problem it solves here] |
-
 ## Structure
 
 ```
@@ -67,8 +61,6 @@ Rules (delete once the architecture is written)
 2. No version numbers: they live in the lockfile and config files. Exceptions: a minimum version needed to install, or a version that is part of a name or URL (/v1).
 3. Every actor that crosses a trust boundary is covered by a TB line, and every TB has at least one control.
 4. Every story of the backlog appears in at least one module, and every module serves at least one story.
-5. A pattern is listed only if it solves a real problem here: a second implementation, a test substitute, an isolated external system or a security boundary.
-6. Names are identical in the tables, the diagrams and the code.
-7. Structure stops at the folders that matter: no file-by-file list.
-8. Entities and personal data go in database.md, stories in backlog.md. Link, don't repeat.
+5. Names are identical in the tables, the diagrams and the code.
+6. Structure stops at the folders that matter: no file-by-file list.
 -->
